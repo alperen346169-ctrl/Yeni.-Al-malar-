@@ -10,7 +10,7 @@ Bütün reklam yetenekleri (`.claude/skills/`) önce bu dosyayı okur. Bilgi de�
 | Telefon | 0216 375 82 82 | 0539 244 55 32 |
 | Özellik | En geniş iPhone stoğu | Teknik servis yalnızca burada, Android de var |
 
-- WhatsApp hattı iki mağazanın ortak hattıdır. Hattı 7/24 dijital asistan *Selin* yanıtlar: stok, fiyat, taksit ve adres.
+- WhatsApp hattı iki mağazanın ortak hattıdır. Hattı ve Instagram DM'i 7/24 yapay zekâ asistanı yanıtlar: stok, fiyat, taksit ve adres. Asistanın artık bir adı yok (eski adı Selin, Aralık 2026'da bırakıldı); reklam ve içerikte isim kullanılmaz.
 - Satılanlar: sıfır (Apple Türkiye garantili, faturalı) ve ikinci el iPhone, az sayıda Android, aksesuar ve AirPods.
 - Ödeme: nakit, havale/EFT, kredi kartına 3, 6 ve 12 taksit (vade farkı aylık %3,89, banka fark etmez). Senet, çek ve elden taksit yok.
 - Garanti: sıfırda Apple Türkiye garantisi 2 yıl, ikinci elde 1 ay dükkân garantisi.
@@ -41,7 +41,7 @@ Bütün reklam yetenekleri (`.claude/skills/`) önce bu dosyayı okur. Bilgi de�
 - Yaş: 18–55. Cinsiyet: hepsi. Dil: Türkçe.
 
 ## Varsayılan dönüşüm hedefi
-WhatsApp'a tıklama reklamı (Click-to-WhatsApp): mesajlar Selin'e düşer, Selin stok ve fiyatı anında verir. İkinci hedef: "mağazaya yol tarifi" ve "ara" tıklamaları.
+WhatsApp'a tıklama reklamı (Click-to-WhatsApp): mesajlar 7/24 açık yapay zekâ asistanına düşer, asistan stok ve fiyatı anında verir. İkinci hedef: "mağazaya yol tarifi" ve "ara" tıklamaları.
 
 ## Henüz bilinmeyenler (kampanya kurulumunda sorulacak)
 - Aylık reklam bütçesi

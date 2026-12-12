@@ -27,7 +27,7 @@ Cevaplar gelmeden kampanya oluşturma.
 ## 2. Strateji (önerilen varsayılanlar)
 | Amaç | Meta hedefi | Dönüşüm yeri | Not |
 |---|---|---|---|
-| Mesaj | Etkileşim (Engagement) › Mesajlar | WhatsApp | Varsayılan. Selin anında yanıtlar. |
+| Mesaj | Etkileşim (Engagement) › Mesajlar | WhatsApp | Varsayılan. 7/24 açık asistan anında yanıtlar. |
 | Mağaza ziyareti | Bilinirlik veya Trafik | Harita / yol tarifi | Yerel yarıçap dar tutulur. |
 | Takas, cihaz alımı | Etkileşim › Mesajlar | WhatsApp | Metinde fiyat vaadi olmaz. |
 | Teknik servis | Etkileşim › Mesajlar veya Arama | WhatsApp / ara (Tuzla) | Yalnızca Tuzla bölgesi. |
