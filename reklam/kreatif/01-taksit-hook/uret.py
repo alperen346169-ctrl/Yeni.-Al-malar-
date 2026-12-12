@@ -2,7 +2,7 @@
 
 Referans videodaki yazı ritmi birebir: 30 fps, her vuruş 13 karede bir
 (0.433 sn), ilk vuruş 13. kare, video 131. karede (4.37 sn) biter.
-Kullanım: python3 uret.py ../BebasNeue-Regular.ttf <cikti_klasoru>
+Kullanım: python3 uret.py ../Anton-Regular.ttf <cikti_klasoru>
 """
 import math, subprocess, sys, wave
 from pathlib import Path
@@ -16,12 +16,6 @@ W, H, FPS, N = 1080, 1920, 30, 131
 
 # Referans: F E R R A R I | 812 | SUPERFAST  ->  karelerdeki vuruşlar
 VURUS = [13, 26, 39, 52, 65, 78, 91, 104, 117]
-UST = "BİZİM TELEFONCU"
-ALT = "6  9  12 AY TAKSİT"
-# (satır, metindeki başlangıç, bitiş) her vuruşta düşen parça
-PARCA = [(0, 0, 2), (0, 2, 5), (0, 6, 8), (0, 8, 10), (0, 10, 13), (0, 13, 15),
-         (1, 0, 1), (1, 3, 4), (1, 6, len(ALT))]
-
 # --- arka plan: dükkân fotoğrafı, 9:16 kırpım, yavaş yakınlaşma ---
 src = Image.open(HERE / "dukkan.jpg").convert("RGB")
 sw, sh = src.size
@@ -42,29 +36,31 @@ def arka(i):
     x0, y0 = (BW - w) / 2, (BH - h) / 2 - 40 * (z - 1) / 0.10
     return base.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
 
-# --- yazı yerleşimi (referanstaki gibi ortalı, geniş harf aralığı) ---
-def olc(metin, font, aralik):
-    xs, x = [], 0.0
-    for ch in metin:
-        xs.append(x); x += font.getlength(ch) + aralik
-    return xs, x - aralik
+# --- yazı yerleşimi: E stili (iri Anton, iki satır, sarı taksit) ---
+FONT_DIR = Path(FONT).parent
+ANTON = str(FONT_DIR / "Anton-Regular.ttf")
+SATIRLAR_METIN = ["BİZİM", "TELEFONCU", "6 · 9 · 12 AY TAKSİT"]
+PARCA = [(0, 0, 2), (0, 2, 5), (1, 0, 2), (1, 2, 4), (1, 4, 7), (1, 7, 9),
+         (2, 0, 3), (2, 4, 7), (2, 8, len(SATIRLAR_METIN[2]))]
 
-def sigdir(metin, hedef, oran):
-    s = 300
-    while True:
-        f = ImageFont.truetype(FONT, s)
-        xs, w = olc(metin, f, s * oran)
-        if w <= hedef: return f, xs, w, s * oran
-        s -= 2
+def sigdir(metin, hedef, s=400):
+    while ImageFont.truetype(ANTON, s).getlength(metin) > hedef: s -= 2
+    return ImageFont.truetype(ANTON, s)
 
-f1, xs1, w1, a1 = sigdir(UST, W * 0.93, 0.07)
-f2, xs2, w2, a2 = sigdir(ALT, W * 0.80, 0.08)
-f2 = ImageFont.truetype(FONT, min(f2.size, int(f1.size * 0.66)))
-xs2, w2 = olc(ALT, f2, f2.size * 0.08)
-# Reels arayüzü altta ~%35 yer kaplar; yazı onun üstünde kalır
-Y1, Y2 = int(H * 0.50), int(H * 0.50) + int(f1.size * 1.0)
-X1, X2 = (W - w1) / 2, (W - w2) / 2
-SAT = [(UST, f1, xs1, X1, Y1), (ALT, f2, xs2, X2, Y2)]
+def konumlar(metin, f):
+    return [f.getlength(metin[:j]) for j in range(len(metin))]
+
+fb = sigdir("TELEFONCU", W * 0.86)
+ft = sigdir(SATIRLAR_METIN[2], W * 0.80)
+RENK = [(255, 255, 255), (255, 255, 255), (255, 214, 0)]
+FONTLAR = [fb, fb, ft]
+# Reels arayüzü altta ~%35 yer kaplar; blok ekranın ortasında kalır
+y = int(H * 0.36)
+SAT = []
+for metin, f, renk in zip(SATIRLAR_METIN, FONTLAR, RENK):
+    SAT.append((metin, f, konumlar(metin, f), (W - f.getlength(metin)) / 2, y, renk))
+    y += int(f.size * 1.18)
+Y1, f1 = SAT[0][4], fb
 
 def dusus(k):
     """vuruştan k kare sonra dikey kayma: yukarıdan düşer, hafif sekme."""
@@ -78,7 +74,7 @@ def sarsinti(i):
 
 # yazının arkasında okunurluk için yumuşak koyu bant
 _y = np.arange(H)[:, None]
-_m = np.exp(-(((_y - (Y1 + f1.size * 0.8)) / (f1.size * 1.3)) ** 2)) * 150
+_m = np.exp(-(((_y - (Y1 + f1.size * 1.5)) / (f1.size * 1.6)) ** 2)) * 150
 BANT = Image.fromarray(np.broadcast_to(_m, (H, W)).astype(np.uint8), "L")
 SIYAH = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 
@@ -92,12 +88,12 @@ def kare(i):
     for (satir, a, b), v in zip(PARCA, VURUS):
         dy = dusus(i - v)
         if dy is None: continue
-        metin, f, xs, X, Y = SAT[satir]
+        metin, f, xs, X, Y, renk = SAT[satir]
         for j in range(a, b):
             if metin[j] == " ": continue
             x, y = X + xs[j], Y + dy
             g.text((x + 5, y + 7), metin[j], font=f, fill=(0, 0, 0, 170))
-            d.text((x, y), metin[j], font=f, fill=(255, 255, 255, 255))
+            d.text((x, y), metin[j], font=f, fill=renk)
     golge = golge.filter(ImageFilter.GaussianBlur(9))
     im.alpha_composite(golge); im.alpha_composite(katman)
     s = sarsinti(i)
@@ -129,4 +125,4 @@ enc = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *ortak, *enc, str(OUT / "taksit-hook-sessiz.mp4")], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", *ortak, "-i", str(OUT / "vurus.wav"), *enc,
                 "-c:a", "aac", "-b:a", "192k", "-shortest", str(OUT / "taksit-hook-efektli.mp4")], check=True)
-print("tamam", f1.size, f2.size, w1, w2)
+print("tamam", fb.size, ft.size)
