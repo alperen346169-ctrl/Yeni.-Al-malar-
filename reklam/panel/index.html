@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bizim Telefoncu · Reklam Paneli</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fafafa; --card: #ffffff; --border: #e4e4e7;
+    --text: #18181b; --muted: #71717a; --soft: #f4f4f5;
+    --grid: #ececee;
+    --series-1: #257de0; --series-2: #f47230;
+    --good: #0a7d2c; --good-bg: #e7f6ec;
+    --warn: #8a5a00; --warn-bg: #fff4d6;
+    --idle: #52525b; --idle-bg: #f4f4f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #0f0f11; --card: #18181b; --border: #2e2e33;
+      --text: #efefef; --muted: #9c9c9c; --soft: #232327;
+      --grid: #2a2a2e;
+      --series-1: #338ced; --series-2: #e76624;
+      --good: #4fd17a; --good-bg: #12301c;
+      --warn: #f2c14e; --warn-bg: #352a0d;
+      --idle: #a1a1aa; --idle-bg: #27272a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+  h1 { font-size: 22px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 550; white-space: nowrap; }
+  .badge.ornek { background: var(--warn-bg); color: var(--warn); }
+  .badge.yayinda { background: var(--good-bg); color: var(--good); }
+  .badge.duraklatildi { background: var(--idle-bg); color: var(--idle); }
+  .banner { border: 1px solid var(--border); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 860px) { .grid4 { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+  .card h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+  .card .desc { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
+  .kpi-label { color: var(--muted); font-size: 13px; }
+  .kpi-value { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12.5px; color: var(--muted); }
+  .delta b { font-weight: 600; }
+  .delta .iyi { color: var(--good); } .delta .kotu { color: var(--warn); }
+  .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin: -4px 0 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chart .gridline { stroke: var(--grid); stroke-width: 1; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .hit:hover, .chart .hit.on { fill: var(--soft); }
+  .tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.08); white-space: nowrap; display: none; z-index: 2; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+  .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+  details { margin-top: 8px; }
+  summary { color: var(--muted); font-size: 12.5px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; }
+  .uyari { color: var(--warn); font-size: 12.5px; margin-top: 3px; }
+  .tablewrap { overflow-x: auto; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Bizim Telefoncu · Reklam Paneli</h1>
+      <div class="sub" id="donem">Yükleniyor…</div>
+    </div>
+    <span class="badge ornek" id="ornekRozet" hidden>⚠ Örnek veri</span>
+  </header>
+
+  <div class="banner" id="ornekNot" hidden></div>
+
+  <section class="grid4" id="kpis"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Günlük WhatsApp konuşması</h2>
+      <p class="desc">Meta reklamlarından WhatsApp'a yazan kişi sayısı</p>
+      <div class="chart" id="chartWa"></div>
+      <details><summary>Tablo olarak göster</summary><div class="tablewrap" id="tblWa"></div></details>
+    </div>
+    <div class="card">
+      <h2>Günlük harcama</h2>
+      <p class="desc">Meta ve Google, ₺</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Meta</span><span><i style="background:var(--series-2)"></i>Google</span></div>
+      <div class="chart" id="chartSpend"></div>
+      <details><summary>Tablo olarak göster</summary><div class="tablewrap" id="tblSpend"></div></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kampanyalar</h2>
+    <p class="desc">Bu dönemdeki harcama ve sonuçlar</p>
+    <div class="tablewrap" id="kampanyalar"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script type="application/json" id="gomulu">{"ornek": true, "not": "ÖRNEK VERİ. Reklam hesapları bağlanınca reklam-raporu yeteneği bu dosyayı gerçek rakamlarla günceller.", "guncelleme": "2026-12-12T15:00:00+03:00", "donem": {"baslangic": "2026-11-29", "bitis": "2026-12-12"}, "onceki_donem": {"harcama": 5600, "whatsapp": 148, "arama": 52, "yol_tarifi": 61}, "gunluk": [{"tarih": "2026-11-29", "meta_harcama": 283, "google_harcama": 96, "whatsapp": 16, "arama": 2, "yol_tarifi": 8}, {"tarih": "2026-11-30", "meta_harcama": 286, "google_harcama": 92, "whatsapp": 12, "arama": 2, "yol_tarifi": 5}, {"tarih": "2026-12-01", "meta_harcama": 265, "google_harcama": 94, "whatsapp": 12, "arama": 5, "yol_tarifi": 4}, {"tarih": "2026-12-02", "meta_harcama": 276, "google_harcama": 115, "whatsapp": 15, "arama": 4, "yol_tarifi": 5}, {"tarih": "2026-12-03", "meta_harcama": 328, "google_harcama": 92, "whatsapp": 14, "arama": 3, "yol_tarifi": 4}, {"tarih": "2026-12-04", "meta_harcama": 268, "google_harcama": 102, "whatsapp": 14, "arama": 3, "yol_tarifi": 6}, {"tarih": "2026-12-05", "meta_harcama": 305, "google_harcama": 105, "whatsapp": 15, "arama": 2, "yol_tarifi": 5}, {"tarih": "2026-12-06", "meta_harcama": 274, "google_harcama": 117, "whatsapp": 15, "arama": 3, "yol_tarifi": 8}, {"tarih": "2026-12-07", "meta_harcama": 292, "google_harcama": 102, "whatsapp": 14, "arama": 5, "yol_tarifi": 4}, {"tarih": "2026-12-08", "meta_harcama": 300, "google_harcama": 111, "whatsapp": 14, "arama": 5, "yol_tarifi": 4}, {"tarih": "2026-12-09", "meta_harcama": 329, "google_harcama": 95, "whatsapp": 12, "arama": 5, "yol_tarifi": 4}, {"tarih": "2026-12-10", "meta_harcama": 294, "google_harcama": 92, "whatsapp": 13, "arama": 5, "yol_tarifi": 6}, {"tarih": "2026-12-11", "meta_harcama": 321, "google_harcama": 103, "whatsapp": 13, "arama": 4, "yol_tarifi": 6}, {"tarih": "2026-12-12", "meta_harcama": 292, "google_harcama": 124, "whatsapp": 18, "arama": 4, "yol_tarifi": 8}], "kampanyalar": [{"ad": "WhatsApp · Pendik · İkinci el iPhone", "platform": "Meta", "durum": "yayinda", "harcama": 2262, "sonuc": 124, "sonuc_turu": "WhatsApp konuşması", "uyari": null}, {"ad": "WhatsApp · Tuzla · Takasla yenile", "platform": "Meta", "durum": "yayinda", "harcama": 1481, "sonuc": 65, "sonuc_turu": "WhatsApp konuşması", "uyari": "Sıklık 3,4: reklam yoruluyor, yeni görsel önerilir"}, {"ad": "Reels · Sıfır iPhone 17 · 12 taksit", "platform": "Meta", "durum": "duraklatildi", "harcama": 370, "sonuc": 8, "sonuc_turu": "WhatsApp konuşması", "uyari": "Kişi başı maliyet yüksek, durduruldu"}, {"ad": "Arama · Pendik/Tuzla telefoncu", "platform": "Google", "durum": "yayinda", "harcama": 1152, "sonuc": 90, "sonuc_turu": "Arama + yol tarifi", "uyari": null}, {"ad": "Arama · Marka koruma", "platform": "Google", "durum": "yayinda", "harcama": 288, "sonuc": 39, "sonuc_turu": "Arama + yol tarifi", "uyari": null}]}</script>
+<script>
+// veri.json okunamazsa (dosya doğrudan açıldıysa) en alttaki gömülü kopya kullanılır
+const tl = n => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(n) + ' ₺';
+const sayi = n => new Intl.NumberFormat('tr-TR').format(n);
+const gun = s => new Date(s + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+const gunUzun = s => new Date(s + 'T12:00:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function degisim(simdi, once, dusukIyi) {
+  if (!once) return '<span class="delta">Önceki dönem verisi yok</span>';
+  const p = (simdi - once) / once * 100;
+  const iyi = dusukIyi ? p < 0 : p > 0;
+  const ok = p > 0 ? '▲' : p < 0 ? '▼' : '•';
+  return `<span class="delta"><b class="${iyi ? 'iyi' : 'kotu'}">${ok} %${Math.abs(p).toFixed(0)}</b> önceki 14 güne göre</span>`;
+}
+
+function render(v) {
+  const g = v.gunluk;
+  const harcama = g.reduce((a, x) => a + x.meta_harcama + x.google_harcama, 0);
+  const wa = g.reduce((a, x) => a + x.whatsapp, 0);
+  const arama = g.reduce((a, x) => a + x.arama, 0);
+  const yol = g.reduce((a, x) => a + x.yol_tarifi, 0);
+  const kisi = wa + arama + yol;
+  const o = v.onceki_donem || {};
+  const oKisi = (o.whatsapp || 0) + (o.arama || 0) + (o.yol_tarifi || 0);
+
+  document.getElementById('donem').textContent =
+    `${gunUzun(v.donem.baslangic)} – ${gunUzun(v.donem.bitis)} · son güncelleme ${new Date(v.guncelleme).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}`;
+  if (v.ornek) {
+    document.getElementById('ornekRozet').hidden = false;
+    const b = document.getElementById('ornekNot'); b.hidden = false; b.textContent = v.not || 'Bu rakamlar örnektir.';
+  }
+
+  const kpi = (label, value, delta) => `<div class="card"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div>${delta}</div>`;
+  document.getElementById('kpis').innerHTML =
+    kpi('Toplam harcama', tl(harcama), degisim(harcama, o.harcama, false).replace(/class="(iyi|kotu)"/, 'class=""')) +
+    kpi('WhatsApp konuşması', sayi(wa), degisim(wa, o.whatsapp)) +
+    kpi('Arama + yol tarifi', sayi(arama + yol), degisim(arama + yol, (o.arama || 0) + (o.yol_tarifi || 0))) +
+    kpi('Kişi başı maliyet', tl(harcama / kisi), oKisi ? degisim(harcama / kisi, o.harcama / oKisi, true) : degisim(0, 0));
+
+  barChart('chartWa', g, [{ key: 'whatsapp', ad: 'WhatsApp', renk: 'var(--series-1)' }], sayi);
+  barChart('chartSpend', g, [
+    { key: 'meta_harcama', ad: 'Meta', renk: 'var(--series-1)' },
+    { key: 'google_harcama', ad: 'Google', renk: 'var(--series-2)' }
+  ], tl);
+
+  document.getElementById('tblWa').innerHTML = tablo(['Gün', 'WhatsApp', 'Arama', 'Yol tarifi'],
+    g.map(x => [gun(x.tarih), sayi(x.whatsapp), sayi(x.arama), sayi(x.yol_tarifi)]));
+  document.getElementById('tblSpend').innerHTML = tablo(['Gün', 'Meta', 'Google', 'Toplam'],
+    g.map(x => [gun(x.tarih), tl(x.meta_harcama), tl(x.google_harcama), tl(x.meta_harcama + x.google_harcama)]));
+
+  const durumAd = { yayinda: '● Yayında', duraklatildi: '❚❚ Duraklatıldı' };
+  document.getElementById('kampanyalar').innerHTML = `<table><thead><tr>
+      <th>Kampanya</th><th>Platform</th><th>Durum</th><th class="num">Harcama</th><th class="num">Sonuç</th><th class="num">Kişi başı</th></tr></thead><tbody>
+    ${v.kampanyalar.map(k => `<tr>
+      <td>${esc(k.ad)}${k.uyari ? `<div class="uyari">⚠ ${esc(k.uyari)}</div>` : ''}</td>
+      <td>${esc(k.platform)}</td>
+      <td><span class="badge ${esc(k.durum)}">${durumAd[k.durum] || esc(k.durum)}</span></td>
+      <td class="num">${tl(k.harcama)}</td>
+      <td class="num">${sayi(k.sonuc)}<div class="sub">${esc(k.sonuc_turu)}</div></td>
+      <td class="num">${k.sonuc ? tl(k.harcama / k.sonuc) : '–'}</td></tr>`).join('')}
+    </tbody></table>`;
+
+  document.getElementById('footer').textContent =
+    'Veri kaynağı: reklam/panel/veri.json · reklam-raporu yeteneği her raporda bu dosyayı günceller.';
+}
+
+function tablo(basliklar, satirlar) {
+  return `<table><thead><tr>${basliklar.map((b, i) => `<th class="${i ? 'num' : ''}">${b}</th>`).join('')}</tr></thead>
+    <tbody>${satirlar.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function barChart(id, data, seriler, fmt) {
+  const el = document.getElementById(id);
+  const W = 520, H = 220, L = 44, R = 6, T = 8, B = 26;
+  const iw = W - L - R, ih = H - T - B;
+  const toplam = d => seriler.reduce((a, s) => a + d[s.key], 0);
+  const max = Math.max(...data.map(toplam));
+  const adim = niceStep(max / 4);
+  const ust = Math.ceil(max / adim) * adim;
+  const y = v => T + ih - v / ust * ih;
+  const bw = iw / data.length, bar = Math.min(22, bw * 0.62);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${el.previousElementSibling.textContent}">`;
+  for (let v = 0; v <= ust; v += adim) {
+    s += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`;
+    s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${new Intl.NumberFormat('tr-TR', { notation: 'compact' }).format(v)}</text>`;
+  }
+  data.forEach((d, i) => {
+    const cx = L + bw * i + bw / 2;
+    s += `<rect class="hit" data-i="${i}" x="${L + bw * i}" y="${T}" width="${bw}" height="${ih}" rx="4"/>`;
+    let taban = 0;
+    seriler.forEach((sr, j) => {
+      const v = d[sr.key]; if (!v) return;
+      const y0 = y(taban), y1 = y(taban + v);
+      const gap = j > 0 ? 2 : 0; // seriler arası 2px boşluk
+      const h = Math.max(0, y0 - y1 - gap);
+      const ustte = j === seriler.length - 1;
+      s += ustte
+        ? `<path d="${topRounded(cx - bar / 2, y1, bar, h, 4)}" fill="${sr.renk}" pointer-events="none"/>`
+        : `<rect x="${cx - bar / 2}" y="${y1 + 0}" width="${bar}" height="${h}" fill="${sr.renk}" pointer-events="none"/>`;
+      taban += v;
+    });
+    if (i % 2 === 0 || data.length <= 8) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${gun(d.tarih)}</text>`;
+  });
+  s += `</svg><div class="tip"></div>`;
+  el.innerHTML = s;
+
+  const tip = el.querySelector('.tip');
+  el.querySelectorAll('.hit').forEach(r => {
+    r.addEventListener('mouseenter', () => {
+      const d = data[+r.dataset.i];
+      tip.innerHTML = `<b>${gunUzun(d.tarih)}</b>` + seriler.map(sr =>
+        `<div class="row"><span><i style="background:${sr.renk}"></i>${sr.ad}</span><span>${fmt(d[sr.key])}</span></div>`).join('') +
+        (seriler.length > 1 ? `<div class="row"><span>Toplam</span><span>${fmt(toplam(d))}</span></div>` : '');
+      tip.style.display = 'block';
+      const box = el.getBoundingClientRect(), rb = r.getBoundingClientRect();
+      let x = rb.left - box.left + rb.width / 2 - tip.offsetWidth / 2;
+      x = Math.max(0, Math.min(x, box.width - tip.offsetWidth));
+      tip.style.left = x + 'px'; tip.style.top = '-8px';
+    });
+    r.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function topRounded(x, y, w, h, r) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+}
+
+fetch('veri.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .catch(() => JSON.parse(document.getElementById('gomulu').textContent))
+  .then(render);
+</script>
+</body>
+</html>

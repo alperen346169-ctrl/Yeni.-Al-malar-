@@ -1,0 +1,176 @@
+{
+ "ornek": true,
+ "not": "ÖRNEK VERİ. Reklam hesapları bağlanınca reklam-raporu yeteneği bu dosyayı gerçek rakamlarla günceller.",
+ "guncelleme": "2026-12-12T15:00:00+03:00",
+ "donem": {
+  "baslangic": "2026-11-29",
+  "bitis": "2026-12-12"
+ },
+ "onceki_donem": {
+  "harcama": 5600,
+  "whatsapp": 148,
+  "arama": 52,
+  "yol_tarifi": 61
+ },
+ "gunluk": [
+  {
+   "tarih": "2026-11-29",
+   "meta_harcama": 283,
+   "google_harcama": 96,
+   "whatsapp": 16,
+   "arama": 2,
+   "yol_tarifi": 8
+  },
+  {
+   "tarih": "2026-11-30",
+   "meta_harcama": 286,
+   "google_harcama": 92,
+   "whatsapp": 12,
+   "arama": 2,
+   "yol_tarifi": 5
+  },
+  {
+   "tarih": "2026-12-01",
+   "meta_harcama": 265,
+   "google_harcama": 94,
+   "whatsapp": 12,
+   "arama": 5,
+   "yol_tarifi": 4
+  },
+  {
+   "tarih": "2026-12-02",
+   "meta_harcama": 276,
+   "google_harcama": 115,
+   "whatsapp": 15,
+   "arama": 4,
+   "yol_tarifi": 5
+  },
+  {
+   "tarih": "2026-12-03",
+   "meta_harcama": 328,
+   "google_harcama": 92,
+   "whatsapp": 14,
+   "arama": 3,
+   "yol_tarifi": 4
+  },
+  {
+   "tarih": "2026-12-04",
+   "meta_harcama": 268,
+   "google_harcama": 102,
+   "whatsapp": 14,
+   "arama": 3,
+   "yol_tarifi": 6
+  },
+  {
+   "tarih": "2026-12-05",
+   "meta_harcama": 305,
+   "google_harcama": 105,
+   "whatsapp": 15,
+   "arama": 2,
+   "yol_tarifi": 5
+  },
+  {
+   "tarih": "2026-12-06",
+   "meta_harcama": 274,
+   "google_harcama": 117,
+   "whatsapp": 15,
+   "arama": 3,
+   "yol_tarifi": 8
+  },
+  {
+   "tarih": "2026-12-07",
+   "meta_harcama": 292,
+   "google_harcama": 102,
+   "whatsapp": 14,
+   "arama": 5,
+   "yol_tarifi": 4
+  },
+  {
+   "tarih": "2026-12-08",
+   "meta_harcama": 300,
+   "google_harcama": 111,
+   "whatsapp": 14,
+   "arama": 5,
+   "yol_tarifi": 4
+  },
+  {
+   "tarih": "2026-12-09",
+   "meta_harcama": 329,
+   "google_harcama": 95,
+   "whatsapp": 12,
+   "arama": 5,
+   "yol_tarifi": 4
+  },
+  {
+   "tarih": "2026-12-10",
+   "meta_harcama": 294,
+   "google_harcama": 92,
+   "whatsapp": 13,
+   "arama": 5,
+   "yol_tarifi": 6
+  },
+  {
+   "tarih": "2026-12-11",
+   "meta_harcama": 321,
+   "google_harcama": 103,
+   "whatsapp": 13,
+   "arama": 4,
+   "yol_tarifi": 6
+  },
+  {
+   "tarih": "2026-12-12",
+   "meta_harcama": 292,
+   "google_harcama": 124,
+   "whatsapp": 18,
+   "arama": 4,
+   "yol_tarifi": 8
+  }
+ ],
+ "kampanyalar": [
+  {
+   "ad": "WhatsApp · Pendik · İkinci el iPhone",
+   "platform": "Meta",
+   "durum": "yayinda",
+   "harcama": 2262,
+   "sonuc": 124,
+   "sonuc_turu": "WhatsApp konuşması",
+   "uyari": null
+  },
+  {
+   "ad": "WhatsApp · Tuzla · Takasla yenile",
+   "platform": "Meta",
+   "durum": "yayinda",
+   "harcama": 1481,
+   "sonuc": 65,
+   "sonuc_turu": "WhatsApp konuşması",
+   "uyari": "Sıklık 3,4: reklam yoruluyor, yeni görsel önerilir"
+  },
+  {
+   "ad": "Reels · Sıfır iPhone 17 · 12 taksit",
+   "platform": "Meta",
+   "durum": "duraklatildi",
+   "harcama": 370,
+   "sonuc": 8,
+   "sonuc_turu": "WhatsApp konuşması",
+   "uyari": "Kişi başı maliyet yüksek, durduruldu"
+  },
+  {
+   "ad": "Arama · Pendik/Tuzla telefoncu",
+   "platform": "Google",
+   "durum": "yayinda",
+   "harcama": 1152,
+   "sonuc": 90,
+   "sonuc_turu": "Arama + yol tarifi",
+   "uyari": null
+  },
+  {
+   "ad": "Arama · Marka koruma",
+   "platform": "Google",
+   "durum": "yayinda",
+   "harcama": 288,
+   "sonuc": 39,
+   "sonuc_turu": "Arama + yol tarifi",
+   "uyari": null
+  }
+ ]
+}
