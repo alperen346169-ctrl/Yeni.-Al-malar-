@@ -20,7 +20,7 @@ CINE = ("eq=contrast=1.16:saturation=0.92:gamma=0.93,colorbalance=gs=0.012:rh=0.
         "noise=alls=5:allf=t,vignette=a=PI/4.6")
 P = [("21_idkmih.mov",0.4),("08_mdzq49.mov",2.0),("17_y8t9ug.mov",3.4),("09_ugoiv5.mov",2.0),("20_ahxdna.mov",1.0),
      ("10_5tclc3.mov",4.0),("10_5tclc3.mov",2.0),("11_q0tb80.mov",6.0),("08_mdzq49.mov",3.0),("01_12iiqy.mov",1.0),
-     ("12_j8i9ih.mov",2.0),("21_idkmih.mov",3.0),("20_ahxdna.mov",8.0)]       # ağaçlı plan çıkarıldı; yazının tabelayla çakışmaması için temiz raf planı
+     ("12_j8i9ih.mov",2.0),("21_idkmih.mov",3.0),("16_q993ad.mov",4.7)]       # 12. plana benzeyen raf planı yerine çapraz dükkân görünümü
 SON = ("09_ugoiv5.mov", 3.0)
 def ff(*a): subprocess.run(["ffmpeg","-v","error","-y",*a],check=True)
 CODEC = ["-c:v","libx264","-crf","12","-preset","fast","-pix_fmt","yuv420p"]
