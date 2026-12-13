@@ -62,7 +62,7 @@ HEART = heart_img()
 def atis(r):                       # çift vuruşlu kalp atışı, ~1 sn
     ph = (r % 32) / 32
     return 1 + 0.17*math.exp(-((ph-0.04)/0.07)**2) + 0.11*math.exp(-((ph-0.30)/0.07)**2)
-FB = ImageFont.truetype(SERIF, 104); FS = ImageFont.truetype(SERIF, 66)
+FB = FS = None
 M1, M2 = "BİZİM TELEFONCU", "BİZE WHATSAPP'TAN YAZ"
 def yaz_satir(L, Sg, m, f, cy, o, tr, renk=(250,246,238)):
     tw = f.getlength(m) + tr*len(m); x = (W-tw)/2; y = cy - f.size*0.62
@@ -70,24 +70,24 @@ def yaz_satir(L, Sg, m, f, cy, o, tr, renk=(250,246,238)):
     for j,ch in enumerate(m):
         xx = x + f.getlength(m[:j]) + j*tr
         g.text((xx+3,y+4),ch,font=f,fill=(0,0,0,int(200*o))); d.text((xx,y),ch,font=f,fill=(*renk,int(255*o)))
-_rd = np.hypot((np.arange(W)[None,:]-W/2)/(W*0.62),(np.arange(H)[:,None]-H*0.5)/(H*0.36)); DIM = Image.fromarray(np.clip((1-_rd)*0.0+np.exp(-_rd**2*1.4)*90,0,255).astype(np.uint8),"L")
+_rd = np.hypot((np.arange(W)[None,:]-W/2)/(W*0.62),(np.arange(H)[:,None]-H*0.5)/(H*0.36)); DIM = Image.fromarray(np.clip((1-_rd)*0.0+np.exp(-_rd**2*1.1)*135,0,255).astype(np.uint8),"L")
 DIMI = Image.new("RGBA",(W,H),(0,0,0,255)); DIMI.putalpha(DIM)
+SATIRLAR = [  # (metin, font boyu, y merkezi oranı, giriş karesi, renk) — çağrı ekranı
+    ("BİZİM TELEFONCU", 100, 0.375, 12, (250,246,238)),
+    ("HAYALİNDEKİ iPHONE İÇİN BİZİ ARA", 54, 0.435, 22, (255,214,150)),
+    ("PENDİK  0216 375 82 82", 82, 0.495, 32, (250,246,238)),
+    ("TUZLA  0539 244 55 32", 82, 0.558, 42, (250,246,238)),
+    ("VEYA 7/24 WHATSAPP'TAN ULAŞ", 54, 0.620, 56, (255,214,150)),
+]
+FONTS = {}
 def kapanis(r):
     L = Image.new("RGBA",(W,H),(0,0,0,0)); Sg = Image.new("RGBA",(W,H),(0,0,0,0))
-    o1 = min(1.0, max(0,(r-14)/12)); o2 = min(1.0, max(0,(r-30)/12))
-    if o1 > 0: yaz_satir(L, Sg, M1, FB, H*0.50 + (1-o1)*18, o1, 3)
-    if o2 > 0: yaz_satir(L, Sg, M2, FS, H*0.50 + 112 + (1-o2)*14, o2, 3, (255,214,150))
-    Sg = Sg.filter(ImageFilter.GaussianBlur(6))
-    H_ = Image.new("RGBA",(W,H),(0,0,0,0)); u = r - 4
-    if u >= 0:
-        pop = min(1.0, u/6); s = atis(u)*(0.5+0.5*pop)*(1+0.12*(1-pop))
-        hw, hh = int(HEART.width*s), int(HEART.height*s); h2 = HEART.resize((hw,hh),Image.LANCZOS)
-        a = h2.getchannel("A").point(lambda v:int(v*min(1.0,u/4)))
-        cx, cy = W//2, int(H*0.50 - 190)
-        glow = Image.new("RGBA",(W,H),(0,0,0,0)); gl = Image.new("RGBA",h2.size,(255,40,50,255)); gl.putalpha(a.point(lambda v:int(v*0.6)))
-        glow.paste(gl,(cx-hw//2,cy-hh//2),gl); glow = glow.filter(ImageFilter.GaussianBlur(26)); H_.alpha_composite(glow)
-        h2.putalpha(a); H_.paste(h2,(cx-hw//2,cy-hh//2),h2)
-    return Sg, L, H_
+    for m, sz, cy, f0, renk in SATIRLAR:
+        o = min(1.0, max(0,(r-f0)/10))
+        if o <= 0: continue
+        f = FONTS.setdefault(sz, ImageFont.truetype(SERIF, sz))
+        yaz_satir(L, Sg, m, f, H*cy + (1-o)*14, o, 3, renk)
+    return Sg.filter(ImageFilter.GaussianBlur(6)), L, None
 
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",str(OUT/"govde.mp4"),"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",*CODEC[:2],"-crf","13","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/"yazili.mp4")],stdin=subprocess.PIPE)
