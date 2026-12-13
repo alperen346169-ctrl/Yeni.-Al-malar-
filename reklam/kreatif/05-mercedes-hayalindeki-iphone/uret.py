@@ -72,11 +72,9 @@ def yaz_satir(L, Sg, m, f, cy, o, tr, renk=(250,246,238)):
         g.text((xx+3,y+4),ch,font=f,fill=(0,0,0,int(200*o))); d.text((xx,y),ch,font=f,fill=(*renk,int(255*o)))
 _rd = np.hypot((np.arange(W)[None,:]-W/2)/(W*0.62),(np.arange(H)[:,None]-H*0.5)/(H*0.36)); DIM = Image.fromarray(np.clip((1-_rd)*0.0+np.exp(-_rd**2*1.1)*135,0,255).astype(np.uint8),"L")
 DIMI = Image.new("RGBA",(W,H),(0,0,0,255)); DIMI.putalpha(DIM)
-SATIRLAR = [  # (metin, font boyu, y merkezi oranı, giriş karesi, renk) — sade çağrı ekranı
-    ("HAYALİNDEKİ iPHONE İÇİN BİZİ ARA", 58, 0.420, 12, (255,214,150)),
-    ("7/24 WHATSAPP'TAN ULAŞ", 52, 0.466, 24, (250,246,238)),
-    ("BİZİM TELEFONCU", 104, 0.540, 36, (250,246,238)),
-    ("0216 375 82 82", 72, 0.608, 50, (250,246,238)),
+SATIRLAR = [  # (metin, font boyu, y merkezi oranı, giriş karesi, renk) — son sahne: marka adı + numara, aynı boyut
+    ("BİZİM TELEFONCU", 110, 0.462, 14, (250,246,238)),
+    ("0216 375 82 82", 110, 0.538, 28, (250,246,238)),
 ]
 FONTS = {}
 def kapanis(r):
