@@ -76,6 +76,7 @@ DIMI = Image.new("RGBA",(W,H),(0,0,0,255)); DIMI.putalpha(DIM)
 SATIRLAR = [  # (metin, font boyu, y merkezi oranı, giriş karesi, renk) — son sahne: marka adı + numara, aynı boyut
     ("BİZİM TELEFONCU", 110, 0.462, 14, (250,246,238)),
     ("0216 375 82 82", 110, 0.538, 28, (250,246,238)),
+    ("PENDİK · TUZLA", 46, 0.592, 42, (255,214,150)),
 ]
 FONTS = {}
 def kapanis(r):
@@ -85,7 +86,17 @@ def kapanis(r):
         if o <= 0: continue
         while ImageFont.truetype(SERIF, sz).getlength(m) + 3*len(m) > W*0.88: sz -= 2      # taşmasın
         f = FONTS.setdefault(sz, ImageFont.truetype(SERIF, sz))
-        yaz_satir(L, Sg, m, f, H*cy + (1-o)*14, o, 3, renk)
+        if m == "BİZİM TELEFONCU":                 # marka adı + küçük ® işareti (tabeladaki gibi)
+            fr_ = ImageFont.truetype(SERIF, int(sz*0.38)); gap = 6
+            tw = f.getlength(m) + 3*len(m); full = tw + gap + fr_.getlength("®"); x0 = (W-full)/2; y = H*cy + (1-o)*14 - f.size*0.62
+            d_, g_ = ImageDraw.Draw(L), ImageDraw.Draw(Sg)
+            for j,ch in enumerate(m):
+                xx = x0 + f.getlength(m[:j]) + j*3
+                g_.text((xx+3,y+4),ch,font=f,fill=(0,0,0,int(200*o))); d_.text((xx,y),ch,font=f,fill=(*renk,int(255*o)))
+            xr = x0 + tw + gap; yr = y + f.size*0.22
+            g_.text((xr+2,yr+3),"®",font=fr_,fill=(0,0,0,int(200*o))); d_.text((xr,yr),"®",font=fr_,fill=(*renk,int(255*o)))
+            continue
+        yaz_satir(L, Sg, m, f, H*cy + (1-o)*14, o, 3 if sz > 60 else 6, renk)
     return Sg.filter(ImageFilter.GaussianBlur(6)), L, None
 
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",str(OUT/"govde.mp4"),"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
