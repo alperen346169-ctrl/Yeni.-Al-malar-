@@ -1,4 +1,4 @@
-"""Mercedes tarzı 'PARA MUTLU ETMEZ AMA HAYALİNDEKİ iPHONE EDER' (10,1 sn, referansla aynı uzunluk).
+"""Mercedes tarzı 'PARA MUTLULUK GETİRMEZ AMA HAYALİNDEKİ iPHONE GETİRİR' (10,1 sn, referansla aynı uzunluk).
 Kullanım: python3 uret.py <klip_klasoru> <mercedes_referans_video> <cikti_klasoru>
 Ritim referanstan: kesmeler 0,50 1,27 1,93 2,50 3,03 3,43 4,00 4,33 4,73 5,17 5,57 6,00 6,47 sn; satırlar kesmeyle aynı karede biner,
 son satır harf harf yazılır (3,4-5,0), 6,43'te yazı kalkar. Son 3,6 sn: sinematik sabit plan (elde turuncu telefon),
@@ -34,7 +34,7 @@ ff("-f","concat","-i",str(OUT/"liste.txt"),*CODEC[:2],"-crf","12","-preset","fas
 
 SIZE, LH, Y0 = 96, 88, 170
 F = ImageFont.truetype(SERIF, SIZE)
-T1 = [("PARA",0,0),("MUTLU",16,0),("ETMEZ",38,0),("AMA",58,0),("HAYALİNDEKİ",75,0),("iPHONE",91,0),("EDER.",102,7)]
+T1 = [("PARA",0,0),("MUTLULUK",16,0),("GETİRMEZ",38,0),("AMA",58,0),("HAYALİNDEKİ",75,0),("iPHONE",91,0),("GETİRİR.",102,6)]
 KALK = 193
 _g = np.linspace(120, 0, int(H*0.46)); GR = Image.new("RGBA",(W,H),(0,0,0,0))
 GR.paste(Image.new("RGBA",(W,int(H*0.46)),(0,0,0,255)), mask=Image.fromarray(np.broadcast_to(_g[:,None],(len(_g),W)).astype(np.uint8),"L"))
