@@ -34,7 +34,7 @@ ff("-f","concat","-i",str(OUT/"liste.txt"),*CODEC[:2],"-crf","12","-preset","fas
 
 SIZE, LH, Y0 = 96, 88, 170
 F = ImageFont.truetype(SERIF, SIZE)
-T1 = [("PARA",0,0),("MUTLULUK",16,0),("GETİRMEZ",38,0),("AMA",58,0),("HAYALİNDEKİ",75,0),("iPHONE",91,0),("GETİRİR.",102,6)]
+T1 = [("PARA",0,0),("MUTLULUK",16,0),("GETİRMEZ",38,0),("AMA",58,0),("HAYALİNDEKİ",75,0),("iPHONE",91,0),("GETİRİR.",108,[(108,2),(122,2),(134,4)])]   # GE-Tİ-RİR. heceleri müzik vuruşlarına (3,60 / 4,07 / 4,47 sn) oturur
 KALK = 193
 _g = np.linspace(120, 0, int(H*0.46)); GR = Image.new("RGBA",(W,H),(0,0,0,0))
 GR.paste(Image.new("RGBA",(W,int(H*0.46)),(0,0,0,255)), mask=Image.fromarray(np.broadcast_to(_g[:,None],(len(_g),W)).astype(np.uint8),"L"))
@@ -43,7 +43,8 @@ def siir(k):
     op = 1.0 if k < KALK else max(0.0, 1 - (k-KALK)/6)
     for i,(m,f0,tip) in enumerate(T1):
         if k < f0: continue
-        n = len(m) if not tip else min(len(m), 1 + (k-f0)//tip)
+        if isinstance(tip, list): n = sum(c for fr_,c in tip if k >= fr_)     # hece hece
+        else: n = len(m) if not tip else min(len(m), 1 + (k-f0)//tip)
         x = (W - F.getlength(m) - 1.5*len(m)) / 2; y = Y0 + i*LH
         for j in range(n):
             xx = x + F.getlength(m[:j]) + j*1.5
