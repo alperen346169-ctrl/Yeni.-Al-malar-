@@ -32,7 +32,7 @@ shot("99", SON[0], SON[1], N-CUT[-1], GRADE)
 (OUT/"liste.txt").write_text("\n".join(lst)+"\n")
 ff("-f","concat","-i",str(OUT/"liste.txt"),*CODEC[:2],"-crf","12","-preset","fast","-pix_fmt","yuv420p",str(OUT/"govde.mp4"))
 
-SIZE, LH, Y0 = 96, 88, 170
+SIZE, LH, Y0 = 96, 108, 160
 F = ImageFont.truetype(SERIF, SIZE)
 T1 = [("PARA",0,0),("MUTLULUK",16,0),("GETİRMEZ",38,0),("AMA",58,0),("HAYALİNDEKİ",75,0),("iPHONE",91,0),("GETİRİR.",108,[(108,2),(122,2),(134,4)])]   # GE-Tİ-RİR. heceleri müzik vuruşlarına (3,60 / 4,07 / 4,47 sn) oturur
 KALK = 193
