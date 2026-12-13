@@ -93,7 +93,7 @@ def kalp(r):
     pop = min(1.0, u/6); sc = atis(u)*(0.6+0.4*pop)
     hw, hh = int(HEART.width*sc), int(HEART.height*sc); h2 = HEART.resize((hw,hh),Image.LANCZOS)
     h2.putalpha(h2.getchannel("A").point(lambda v:int(v*min(1.0,u/5))))
-    Hl.paste(h2,(W//2-hw//2, int(H*0.385)-hh//2),h2); return Hl
+    Hl.paste(h2,(W//2-hw//2, int(H*0.30)-hh//2),h2); return Hl
 FONTS = {}
 def kapanis(r):
     L = Image.new("RGBA",(W,H),(0,0,0,0)); Sg = Image.new("RGBA",(W,H),(0,0,0,0))
