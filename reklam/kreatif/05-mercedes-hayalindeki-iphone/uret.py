@@ -78,6 +78,22 @@ SATIRLAR = [  # (metin, font boyu, y merkezi oranı, giriş karesi, renk) — so
     ("0216 375 82 82", 110, 0.538, 28, (250,246,238)),
     ("PENDİK · TUZLA", 46, 0.592, 42, (255,214,150)),
 ]
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+def heart_img(boy=150):
+    ef = ImageFont.truetype(EMOJI, 109); im = Image.new("RGBA",(136,128),(0,0,0,0)); ImageDraw.Draw(im).text((0,0),"\U0001FAC0",font=ef,embedded_color=True)
+    im = im.crop(im.getbbox()); sc = boy/im.height
+    return im.resize((int(im.width*sc),boy),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2))
+HEART = heart_img()
+def atis(r):                       # çift vuruşlu kalp atışı, ~1 sn
+    ph = (r % 32) / 32
+    return 1 + 0.14*math.exp(-((ph-0.04)/0.07)**2) + 0.09*math.exp(-((ph-0.30)/0.07)**2)
+def kalp(r):
+    Hl = Image.new("RGBA",(W,H),(0,0,0,0)); u = r - 6
+    if u < 0: return Hl
+    pop = min(1.0, u/6); sc = atis(u)*(0.6+0.4*pop)
+    hw, hh = int(HEART.width*sc), int(HEART.height*sc); h2 = HEART.resize((hw,hh),Image.LANCZOS)
+    h2.putalpha(h2.getchannel("A").point(lambda v:int(v*min(1.0,u/5))))
+    Hl.paste(h2,(W//2-hw//2, int(H*0.385)-hh//2),h2); return Hl
 FONTS = {}
 def kapanis(r):
     L = Image.new("RGBA",(W,H),(0,0,0,0)); Sg = Image.new("RGBA",(W,H),(0,0,0,0))
@@ -97,7 +113,7 @@ def kapanis(r):
             g_.text((xr+2,yr+3),"®",font=fr_,fill=(0,0,0,int(200*o))); d_.text((xr,yr),"®",font=fr_,fill=(*renk,int(255*o)))
             continue
         yaz_satir(L, Sg, m, f, H*cy + (1-o)*14, o, 3 if sz > 60 else 6, renk)
-    return Sg.filter(ImageFilter.GaussianBlur(6)), L, None
+    return Sg.filter(ImageFilter.GaussianBlur(6)), L, kalp(r)
 
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",str(OUT/"govde.mp4"),"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",*CODEC[:2],"-crf","13","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/"yazili.mp4")],stdin=subprocess.PIPE)
@@ -116,7 +132,7 @@ while True:
         r = i - CUT[-1]
         if r < 4: s1, l1 = siir(i); im.alpha_composite(s1); im.alpha_composite(l1)
         d_ = DIMI.copy(); d_.putalpha(d_.getchannel("A").point(lambda v:int(v*min(1.0,r/10)))); im.alpha_composite(d_)
-        s, l, hh = kapanis(r); im.alpha_composite(s); im.alpha_composite(l)
+        s, l, hh = kapanis(r); im.alpha_composite(s); im.alpha_composite(l); im.alpha_composite(hh)
     enc.stdin.write(im.convert("RGB").tobytes()); i += 1
 enc.stdin.close(); enc.wait(); dec.wait()
 dur = N/FPS
