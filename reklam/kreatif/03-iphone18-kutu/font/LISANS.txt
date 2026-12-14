@@ -1,0 +1,2 @@
+Anton - Vernon Adams. SIL Open Font License 1.1 (ücretsiz, reklamda kullanılabilir).
+Kaynak: @fontsource/anton (latin + latin-ext birleştirildi, Türkçe harfler var).
