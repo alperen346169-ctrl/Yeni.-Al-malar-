@@ -22,3 +22,6 @@ Ajanlar `.claude/agents/` altında: kurgu-uzmani, reklam-uzmani, performans-anal
 - Dükkân ekibi: her gün 1 Reels (müşteri ile iletişim) + 3 hikâye.
 - Alperen: her gün 1 kaliteli edit (eski ve yeni çekimler + yapay zekâ videoları).
 - Görsel ofis (artifact "Bizim Telefoncu Ofis"): 21 günlük takvim, durum işaretleri, çekim günleri. Kaynak veri: `reklam/ofis/takvim/*.json`, üretici: `reklam/ofis/takvim_uret.py`. Çekim günleri: Çarşamba ve Pazar.
+
+## Kural: hook ilk (15 Aralık, kullanıcı kararı)
+Her video ve senaryoda ilk bakılacak şey hook'tur: ilk 1 saniye izletmeli. Her fikir "İlk 1 sn:" satırıyla başlar. Isınma sahnesi (selamlama, kapıdan girme, logo) ilk saniyeye konmaz.
