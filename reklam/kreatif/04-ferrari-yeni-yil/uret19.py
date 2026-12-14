@@ -1,6 +1,7 @@
 """Ferrari tarzı uzun sürüm (19,4 sn). Kullanım: python3 uret19.py <klip_klasoru> <referans_video> <cikti_klasoru>
 Yapı: hook 131 kare (YENİ YILDA BİZİM TELEFONCU) -> 27 vuruşluk kesme akışı (13 kare = 1 vuruş) -> 100 karelik kapanış (YILBAŞI HEDİYESİ / BİZİM TELEFONCU / WhatsApp)."""
-import sys, subprocess
+import sys, subprocess, os
+SON = os.environ.get('SADECE_SON')=="1"
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -20,13 +21,13 @@ AKIS = [("16_q993ad.mov",4.6,2),("17_y8t9ug.mov",3.4,1),("08_mdzq49.mov",2.0,2),
 KAPANIS_BG = ("16_q993ad.mov", 3.7)   # hafif çapraz dükkân planı; %65 hıza yavaşlatılır, tabela ve Apple logosu kadrajda kalır
 tot = sum(a[2] for a in AKIS); assert tot == 27, tot
 N = N_HOOK + BEAT * tot + N_END
-KP = [(0,"YILBAŞI",0,7,1),(0,"HEDİYESİ",8,16,2),(1,"BİZİM",0,5,3),(2,"TELEFONCU",0,9,4),(3,"WHATSAPP'TAN YAZ",0,16,5)]
-KS = {0:("YILBAŞI HEDİYESİ",(255,214,0),0.70),1:("BİZİM",(255,255,255),0.78),2:("TELEFONCU",(255,255,255),0.78),3:("WHATSAPP'TAN YAZ",(255,255,255),0.46)}
+KP = [(0,"YILBAŞI",0,7,0),(0,"HEDİYESİ",8,16,1),(1,"BİZİM",0,5,2),(2,"TELEFONCU",0,9,3),(3,"BİZİ ARA",0,8,4),(4,"0216 375 82 82",0,14,5)]
+KS = {0:("YILBAŞI HEDİYESİ",(255,214,0),0.62),1:("BİZİM",(255,255,255),0.70),2:("TELEFONCU",(255,255,255),0.70),3:("BİZİ ARA",(255,214,0),0.40),4:("0216 375 82 82",(255,255,255),0.66)}
 GRADE = "eq=contrast=1.07:saturation=1.10,unsharp=5:5:0.7:5:5:0.0"
 def ff(*a): subprocess.run(["ffmpeg","-v","error","-y",*a],check=True)
 CODEC = ["-c:v","libx264","-crf","12","-preset","fast","-pix_fmt","yuv420p"]
 parca = OUT/"parca"; parca.mkdir(exist_ok=True)
-for i,(c,t,n) in enumerate(AKIS):
+for i,(c,t,n) in enumerate([] if SON else AKIS):
     ff("-ss",str(t),"-i",str(D/c),"-an","-vf",f"scale={W}:{H}:flags=lanczos,{GRADE},fps={FPS}","-frames:v",str(BEAT*n),*CODEC,str(parca/f"{i:02d}.mp4"))
 BW,BH = int(W*1.12),int(H*1.12)
 def bgframes(name,clip,t,n,bw=None,bh=None,hiz=1.0):
@@ -48,7 +49,7 @@ def blok(satir, parca_, n, dir_, nbg, anim_bant, top, bw=None, bh=None, s0=1.12,
         sizes[k]=s
     sizes[1]=sizes[2]=min(sizes[1],sizes[2])
     YL=[H*top]
-    for k in range(3): YL.append(YL[-1]+sizes[k]*1.12)
+    for k in range(max(satir)+1): YL.append(YL[-1]+sizes[k]*1.12)
     def kare(i):
         t=i/(n-1); z=1+zmax*(t*t*(3-2*t)); w,h=bw/s0/z,bh/s0/z
         bg=Image.open(dir_/f"{min(i+1,nbg):04d}.png").convert("RGB"); x0,y0=(bw-w)/2,(0 if ust else (bh-h)/2)
@@ -72,10 +73,11 @@ def yaz(kare,n,dosya):
     e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",*CODEC[:2],"-crf","14","-preset","slow","-pix_fmt","yuv420p",str(OUT/dosya)],stdin=subprocess.PIPE)
     for i in range(n): e.stdin.write(kare(i).tobytes())
     e.stdin.close(); e.wait()
-d,nb = bgframes("hookbg",HOOK_BG[0],HOOK_BG[1],N_HOOK)
-yaz(blok(HS,HP,N_HOOK,d,nb,bant(H*0.43,H*0.2,150),0.25),N_HOOK,"hook.mp4")
+if not SON:
+    d,nb = bgframes("hookbg",HOOK_BG[0],HOOK_BG[1],N_HOOK)
+    yaz(blok(HS,HP,N_HOOK,d,nb,bant(H*0.43,H*0.2,150),0.25),N_HOOK,"hook.mp4")
 d,nb = bgframes("endbg",KAPANIS_BG[0],KAPANIS_BG[1],N_END,W,H,0.65)
-yaz(blok(KS,KP,N_END,d,nb,bant(H*0.66,H*0.17,175),0.535,W,H,1.0,0.035,True),N_END,"kapanis.mp4")
+yaz(blok(KS,KP,N_END,d,nb,bant(H*0.42,H*0.22,170),0.17,W,H,1.0,0.035,True),N_END,"kapanis.mp4")
 (OUT/"liste.txt").write_text("file 'hook.mp4'\n"+"".join(f"file 'parca/{i:02d}.mp4'\n" for i in range(len(AKIS)))+"file 'kapanis.mp4'\n")
 ff("-f","concat","-i",str(OUT/"liste.txt"),*CODEC[:2],"-crf","14","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/"sessiz.mp4"))
 
