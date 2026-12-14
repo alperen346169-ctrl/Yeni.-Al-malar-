@@ -12,7 +12,8 @@ Bütün reklam yetenekleri (`.claude/skills/`) önce bu dosyayı okur. Bilgi de�
 
 - WhatsApp hattı iki mağazanın ortak hattıdır. Hattı ve Instagram DM'i 7/24 yapay zekâ asistanı yanıtlar: stok, fiyat, taksit ve adres. Asistanın artık bir adı yok (eski adı Selin, Aralık 2026'da bırakıldı); reklam ve içerikte isim kullanılmaz.
 - Satılanlar: sıfır (Apple Türkiye garantili, faturalı) ve ikinci el iPhone, az sayıda Android, aksesuar ve AirPods.
-- Ödeme: nakit, havale/EFT, kredi kartına 3, 6 ve 12 taksit (vade farkı aylık %3,89, banka fark etmez). Senet, çek ve elden taksit yok.
+- **TAKSİT ŞU AN KAPALI (sahibi açana kadar):** reklam, içerik ve asistan cevaplarında taksit söylenmez ve yazılmaz. Sahibi "açık" diyene kadar geçerli.
+- Ödeme (taksit hariç): nakit, havale/EFT, kredi kartına 3, 6 ve 12 taksit (vade farkı aylık %3,89, banka fark etmez). Senet, çek ve elden taksit yok.
 - Garanti: sıfırda Apple Türkiye garantisi 2 yıl, ikinci elde 1 ay dükkân garantisi.
 - Takas ve cihaz alımı var, yalnızca telefon. Fiyat cihaz görülerek verilir.
 - **Kargo ve il dışı gönderim yok.** Yalnızca İstanbul içinde elden teslim. Bu yüzden reklamlar yerel hedeflenir.
@@ -20,7 +21,7 @@ Bütün reklam yetenekleri (`.claude/skills/`) önce bu dosyayı okur. Bilgi de�
 
 ## Reklamda söylenebilecekler (doğru ve kanıtlanabilir)
 - "Tüm cihazlarımız Türkiye kayıtlı"
-- "Kredi kartına 12 taksit"
+- "Kredi kartına 12 taksit" (taksit kapalıyken hiçbir taksit ifadesi yazma)
 - "İkinci elde pil sağlığı ve değişen parça bilgisi açıkça yazılır"
 - "Sıfır cihazlarda Apple Türkiye garantisi"
 - "Takasla yenileyin, cihazınızı mağazada değerlendirelim"
