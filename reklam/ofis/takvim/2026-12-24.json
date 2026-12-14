@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-24",
+ "gun": "Per",
+ "yilbasinaKalan": 7,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Vitrin hazırlığı: yılbaşı köşesi",
+  "sahne": "Vitrin süslemesi, telefonların dizilişi",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: dükkân açılış",
+   "Öğlen: bir müşteri sorusu ve cevabı",
+   "Akşam: yarın için bir ipucu + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Ferrari ritmi: yeni yıl listesi",
+  "kaynak": "Harf düşüşü, hazır klipler",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

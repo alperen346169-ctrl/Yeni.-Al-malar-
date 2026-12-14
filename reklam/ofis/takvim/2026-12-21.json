@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-21",
+ "gun": "Pzt",
+ "yilbasinaKalan": 10,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Pendik şubesinde bir gün",
+  "sahne": "Açılış, vitrin, ilk müşteri, öğle yoğunluğu",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: dükkân açılış",
+   "Öğlen: bir müşteri sorusu ve cevabı",
+   "Akşam: yarın için bir ipucu + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Yılbaşı geri sayım: vitrinde 10 renk",
+  "kaynak": "Renk sıralaması, geri sayım yazısı",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

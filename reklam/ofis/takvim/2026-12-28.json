@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-28",
+ "gun": "Pzt",
+ "yilbasinaKalan": 3,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Yılbaşına son günler: hediye aradığın telefon burada",
+  "sahne": "Vitrin, çalışanlar, müşteri cümleleri",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: renkli kutular",
+   "Öğlen: çalışan telefonu tanıtıyor",
+   "Akşam: yarının ürünü + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Müşteri teslim kurgusu #2",
+  "kaynak": "Teslim sahneleri (onaylı müşteri)",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

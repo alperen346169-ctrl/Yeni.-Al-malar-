@@ -1,0 +1,34 @@
+{
+ "tarih": "2026-12-23",
+ "gun": "Çar",
+ "yilbasinaKalan": 8,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Hediye alıp giden müşteriler",
+  "sahne": "Kapıdan hediye kutusuyla çıkış, mutlu müşteriler (onaylı)",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Sinematik: telefonun kutudan çıkışı",
+  "kaynak": "Makro çekim, yavaş çekim (çekim lazım)",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": true,
+ "cekimListesi": [
+  "Dükkân: vitrin ve renkli kutular (dikey, 4K)",
+  "Çalışan + müşteri anları (onaylı)",
+  "Yapay zekâ videosu için dükkân girdisi: sade arka plan, telefon elde"
+ ],
+ "not": ""
+}

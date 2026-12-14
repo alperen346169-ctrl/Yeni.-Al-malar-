@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-31",
+ "gun": "Per",
+ "yilbasinaKalan": 0,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "2027'ye girerken: teşekkürler",
+  "sahne": "Ekip toplu, teşekkür mesajı",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: renkli kutular",
+   "Öğlen: çalışan telefonu tanıtıyor",
+   "Akşam: yarının ürünü + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "2026 özet: bu yıl neler oldu",
+  "kaynak": "Yıl içindeki en iyi anlar",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

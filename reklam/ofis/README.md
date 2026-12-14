@@ -17,3 +17,8 @@ Ajanlar `.claude/agents/` altında: kurgu-uzmani, reklam-uzmani, performans-anal
 ## Bağlayıcı bağlanınca eklenecekler
 - Günlük akşam kontrol: reklam performansı (performans-analisti), yorulan kreatif uyarısı.
 - Haftalık kreatif değişimi önerisi: en kötü 2 reklamı performansa göre değiştir.
+
+## Günlük plan (14 Aralık 2026 kararı)
+- Dükkân ekibi: her gün 1 Reels (müşteri ile iletişim) + 3 hikâye.
+- Alperen: her gün 1 kaliteli edit (eski ve yeni çekimler + yapay zekâ videoları).
+- Görsel ofis (artifact "Bizim Telefoncu Ofis"): 21 günlük takvim, durum işaretleri, çekim günleri. Kaynak veri: `reklam/ofis/takvim/*.json`, üretici: `reklam/ofis/takvim_uret.py`. Çekim günleri: Çarşamba ve Pazar.

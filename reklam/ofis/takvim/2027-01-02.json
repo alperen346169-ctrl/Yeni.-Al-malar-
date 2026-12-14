@@ -1,0 +1,30 @@
+{
+ "tarih": "2027-01-02",
+ "gun": "Cmt",
+ "yilbasinaKalan": -2,
+ "tema": "Yeni yıl",
+ "reels": {
+  "baslik": "Müşteri yorumları",
+  "sahne": "Mutlu müşteri cümleleri (onaylı)",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: dükkân açılış",
+   "Öğlen: bir müşteri sorusu ve cevabı",
+   "Akşam: yarın için bir ipucu + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Müşteri yorumları montajı",
+  "kaynak": "Onaylı yorumlar",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

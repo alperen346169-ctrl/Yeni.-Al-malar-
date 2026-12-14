@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-18",
+ "gun": "Cum",
+ "yilbasinaKalan": 13,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Kılıf ve cam seçimi",
+  "sahne": "Aksesuar duvarı, çalışan telefona uygun kılıf gösterir",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: dükkân açılış",
+   "Öğlen: bir müşteri sorusu ve cevabı",
+   "Akşam: yarın için bir ipucu + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Yapay zekâ: hediye kutusu açılır, telefon yükselir",
+  "kaynak": "Blender ya da yapay zekâ videosu + dükkân görüntüsü",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

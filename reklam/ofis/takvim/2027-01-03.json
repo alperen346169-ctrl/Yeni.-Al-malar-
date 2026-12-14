@@ -1,0 +1,34 @@
+{
+ "tarih": "2027-01-03",
+ "gun": "Paz",
+ "yilbasinaKalan": -3,
+ "tema": "Yeni yıl",
+ "reels": {
+  "baslik": "Haftanın en çok sorulan sorusu",
+  "sahne": "Müşteri sorusu, çalışan cevabı",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: renkli kutular",
+   "Öğlen: çalışan telefonu tanıtıyor",
+   "Akşam: yarının ürünü + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Haftanın en iyi 5 sahnesi",
+  "kaynak": "Haftalık derleme",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": true,
+ "cekimListesi": [
+  "Dükkân: vitrin ve renkli kutular (dikey, 4K)",
+  "Çalışan + müşteri anları (onaylı)",
+  "Yapay zekâ videosu için dükkân girdisi: sade arka plan, telefon elde"
+ ],
+ "not": ""
+}

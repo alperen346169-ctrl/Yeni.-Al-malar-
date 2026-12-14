@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-29",
+ "gun": "Sal",
+ "yilbasinaKalan": 2,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Son gün hediye alanlar",
+  "sahne": "Kapıda yoğunluk, paketleme, çıkış",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Ekip kısa montaj: sabahtan akşama",
+  "kaynak": "Zaman hızlandırma, açılıştan kapanışa",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

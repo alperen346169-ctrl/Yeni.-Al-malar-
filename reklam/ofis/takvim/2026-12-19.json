@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-19",
+ "gun": "Cmt",
+ "yilbasinaKalan": 12,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "iPhone 16 mı 17 mi? Çalışan anlatıyor",
+  "sahne": "Müşteri sorar, çalışan iki telefonu yan yana anlatır",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: renkli kutular",
+   "Öğlen: çalışan telefonu tanıtıyor",
+   "Akşam: yarının ürünü + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "7: İki şube, tek ekip (Pendik, Tuzla)",
+  "kaynak": "İki şubenin dış çekimi (Tuzla çekimi lazım)",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

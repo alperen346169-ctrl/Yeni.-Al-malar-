@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-14",
+ "gun": "Pzt",
+ "yilbasinaKalan": 17,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Müşteri yeni telefonunu alıyor: ilk tepki",
+  "sahne": "Kapıdan giriş, telefon seçimi, kutu açılışı, müşterinin tepkisi (onaylı)",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "2: Hepsi bir arada (telefon, ikinci el, aksesuar)",
+  "kaynak": "Vitrin, çekmeceli ikinci el bölümü, aksesuar duvarı, kasa",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

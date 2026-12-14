@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-25",
+ "gun": "Cum",
+ "yilbasinaKalan": 6,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "WhatsApp'tan yazan müşteri dükkanda",
+  "sahne": "Müşteri WhatsApp'tan yazıp geldi, çalışan telefonu hazır bekletmiş",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: renkli kutular",
+   "Öğlen: çalışan telefonu tanıtıyor",
+   "Akşam: yarının ürünü + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Mercedes sade lüks: hayalindeki iPhone",
+  "kaynak": "Seçilmiş en iyi sahneler",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-17",
+ "gun": "Per",
+ "yilbasinaKalan": 14,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Kutu açılışı müşteriyle",
+  "sahne": "Kutu açılır, kurulum, müşteri gülümser",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "4: Yerinde teslim, anında kurulum",
+  "kaynak": "Kutu açılır, kurulum (çekim lazım, onaylı müşteri)",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

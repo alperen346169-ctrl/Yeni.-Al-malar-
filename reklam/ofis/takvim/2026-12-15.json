@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-15",
+ "gun": "Sal",
+ "yilbasinaKalan": 16,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Hangi rengi seçsem?",
+  "sahne": "Çalışan 3 rengi elinde tutar, müşteriye sorar, müşteri seçer",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: dükkân açılış",
+   "Öğlen: bir müşteri sorusu ve cevabı",
+   "Akşam: yarın için bir ipucu + WhatsApp"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "3: Rengini seç, kutusundan çıksın",
+  "kaynak": "Renkli kutular hızlı sıra, telefon çevirme",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

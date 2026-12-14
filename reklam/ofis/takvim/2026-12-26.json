@@ -1,0 +1,30 @@
+{
+ "tarih": "2026-12-26",
+ "gun": "Cmt",
+ "yilbasinaKalan": 5,
+ "tema": "Yılbaşı hediyesi",
+ "reels": {
+  "baslik": "Müşteri sorusu: eski telefonumdan veri aktarılır mı?",
+  "sahne": "Çalışan kurulum sırasında verileri taşır",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Hediye rehberi: kime hangi telefon?",
+  "kaynak": "Anne, baba, sevgili, çocuk için 4 kısa kesit",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}

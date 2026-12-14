@@ -1,0 +1,30 @@
+{
+ "tarih": "2027-01-01",
+ "gun": "Cum",
+ "yilbasinaKalan": -1,
+ "tema": "Yeni yıl",
+ "reels": {
+  "baslik": "Yeni yıl ilk müşterisi",
+  "sahne": "İlk müşteri, ilk telefon",
+  "kim": "Dükkan ekibi",
+  "durum": "bekliyor"
+ },
+ "hikaye": {
+  "kim": "Dükkan ekibi",
+  "metin": [
+   "Sabah: vitrin ve açılış",
+   "Öğlen: bugünün telefonu / rengi",
+   "Akşam: WhatsApp'tan yaz, hediye telefonu bul"
+  ],
+  "yapilan": 0
+ },
+ "edit": {
+  "baslik": "Yeni yıl, yeni telefon",
+  "kaynak": "İlk hafta teması",
+  "kim": "Alperen",
+  "durum": "bekliyor"
+ },
+ "cekimGunu": false,
+ "cekimListesi": [],
+ "not": ""
+}
