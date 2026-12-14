@@ -22,7 +22,7 @@ KAPANIS_BG = ("16_q993ad.mov", 3.7)   # hafif çapraz dükkân planı; %65 hıza
 tot = sum(a[2] for a in AKIS); assert tot == 27, tot
 N = N_HOOK + BEAT * tot + N_END
 KP = [(0,"YILBAŞI",0,7,0),(0,"HEDİYESİ",8,16,1),(1,"BİZİM",0,5,2),(2,"TELEFONCU",0,9,3),(3,"BİZİ ARA",0,8,4),(4,"0216 375 82 82",0,14,5)]
-KS = {0:("YILBAŞI HEDİYESİ",(255,214,0),0.62),1:("BİZİM",(255,255,255),0.70),2:("TELEFONCU",(255,255,255),0.70),3:("BİZİ ARA",(255,214,0),0.40),4:("0216 375 82 82",(255,255,255),0.66)}
+KS = {0:("YILBAŞI HEDİYESİ",(255,214,0),0.53),1:("BİZİM",(255,255,255),0.60),2:("TELEFONCU",(255,255,255),0.60),3:("BİZİ ARA",(255,214,0),0.34),4:("0216 375 82 82",(255,255,255),0.57)}
 GRADE = "eq=contrast=1.07:saturation=1.10,unsharp=5:5:0.7:5:5:0.0"
 def ff(*a): subprocess.run(["ffmpeg","-v","error","-y",*a],check=True)
 CODEC = ["-c:v","libx264","-crf","12","-preset","fast","-pix_fmt","yuv420p"]
@@ -77,7 +77,7 @@ if not SON:
     d,nb = bgframes("hookbg",HOOK_BG[0],HOOK_BG[1],N_HOOK)
     yaz(blok(HS,HP,N_HOOK,d,nb,bant(H*0.43,H*0.2,150),0.25),N_HOOK,"hook.mp4")
 d,nb = bgframes("endbg",KAPANIS_BG[0],KAPANIS_BG[1],N_END,W,H,0.65)
-yaz(blok(KS,KP,N_END,d,nb,bant(H*0.42,H*0.22,170),0.17,W,H,1.0,0.035,True),N_END,"kapanis.mp4")
+yaz(blok(KS,KP,N_END,d,nb,bant(H*0.47,H*0.16,115),0.285,W,H,1.0,0.035,True),N_END,"kapanis.mp4")
 (OUT/"liste.txt").write_text("file 'hook.mp4'\n"+"".join(f"file 'parca/{i:02d}.mp4'\n" for i in range(len(AKIS)))+"file 'kapanis.mp4'\n")
 ff("-f","concat","-i",str(OUT/"liste.txt"),*CODEC[:2],"-crf","14","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/"sessiz.mp4"))
 
