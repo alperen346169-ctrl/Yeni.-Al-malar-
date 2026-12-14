@@ -10,6 +10,7 @@ Bütün reklam yetenekleri (`.claude/skills/`) önce bu dosyayı okur. Bilgi de�
 | Telefon | 0216 375 82 82 | 0539 244 55 32 |
 | Özellik | En geniş iPhone stoğu | Teknik servis yalnızca burada, Android de var |
 
+- **Doğrulanmış (14 Aralık 2026):** 0539 244 55 32 WhatsApp hattıdır. Videolardaki müşteri ve çalışanlardan yayın onayı alındı. İkinci elde garanti yok, takas şimdilik yok: reklamda "garantili", "takas" ve "eskini getir" deme. Vitrindeki taksit yazısı kalıyor, sahibi umursamıyor.
 - WhatsApp hattı iki mağazanın ortak hattıdır. Hattı ve Instagram DM'i 7/24 yapay zekâ asistanı yanıtlar: stok, fiyat, taksit ve adres. Asistanın artık bir adı yok (eski adı Selin, Aralık 2026'da bırakıldı); reklam ve içerikte isim kullanılmaz.
 - Satılanlar: sıfır (Apple Türkiye garantili, faturalı) ve ikinci el iPhone, az sayıda Android, aksesuar ve AirPods.
 - **TAKSİT ŞU AN KAPALI (sahibi açana kadar):** reklam, içerik ve asistan cevaplarında taksit söylenmez ve yazılmaz. Sahibi "açık" diyene kadar geçerli.
