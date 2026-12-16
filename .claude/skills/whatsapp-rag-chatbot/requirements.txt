@@ -1,0 +1,19 @@
+# RAG hatti bagimliliklari
+
+# Yerel embedding (all-MiniLM-L6-v2) — dokumanlari vektorlestirir, API'siz.
+sentence-transformers>=2.6.0
+
+# Vektor deposu ve cosine similarity hesaplari.
+numpy>=1.24.0
+
+# Anthropic Claude API — retrieval bagslamiyla cevap uretir.
+anthropic>=0.40.0
+
+# PDF okuma (.pdf indekslemek icin; yoksa .txt/.md yine calisir).
+pypdf>=4.0.0
+
+# WhatsApp webhook sunucusu (opsiyonel — sadece whatsapp_webhook.py icin).
+flask>=3.0.0
+
+# WhatsApp Cloud API'ye giden HTTP istekleri (opsiyonel — webhook icin).
+requests>=2.31.0

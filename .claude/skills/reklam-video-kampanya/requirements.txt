@@ -1,0 +1,4 @@
+# Anthropic Claude API resmi Python SDK'sı.
+# generate_campaign.py bunu Messages API + tool-use ile yapılandırılmış
+# kampanya çıktısı üretmek için kullanır. Kurulum: pip install -r requirements.txt
+anthropic>=0.40.0
